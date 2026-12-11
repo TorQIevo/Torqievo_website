@@ -24,7 +24,7 @@ export function Header() {
   // Highlight the section in view.
   useEffect(() => {
     if (!onHome) return;
-    const ids = nav.map((n) => n.href.split("#")[1]);
+    const ids = nav.map((n) => n.href.split("#")[1]).filter(Boolean);
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" },
@@ -73,7 +73,8 @@ export function Header() {
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
             {nav.map((n) => {
-              const isActive = onHome && active === n.href.split("#")[1];
+              const hash = n.href.split("#")[1];
+              const isActive = hash ? onHome && active === hash : pathname.startsWith(n.href);
               return (
                 <Link
                   key={n.href}

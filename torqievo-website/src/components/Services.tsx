@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { services, type ServiceIcon } from "@/lib/site";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -48,11 +49,19 @@ export function Services() {
                       </li>
                     ))}
                   </ul>
+                  <Link href={s.href} className="relative mt-6 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-bright hover:text-white">
+                    Learn more<span className="sr-only"> about {s.title}</span> →
+                  </Link>
                 </article>
               </Reveal>
             );
           })}
         </div>
+        <p className="mt-8 text-center text-sm text-lavender/70">
+          Also: <Link href="/services/ai-automation-solutions" className="text-bright underline underline-offset-2 hover:text-white">AI assistants &amp; automation</Link> ·{" "}
+          <Link href="/services/website-maintenance-support" className="text-bright underline underline-offset-2 hover:text-white">Maintenance &amp; support</Link> ·{" "}
+          <Link href="/services" className="text-bright underline underline-offset-2 hover:text-white">All services</Link>
+        </p>
       </div>
     </section>
   );

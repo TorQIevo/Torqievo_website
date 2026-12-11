@@ -4,7 +4,7 @@ import { founders, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How TORQIEVO collects, uses and protects your personal data.",
+  description: "How TORQIEVO collects, uses and protects the personal data you share through our website, forms and projects, and the choices you have.",
   alternates: { canonical: "/privacy" },
 };
 

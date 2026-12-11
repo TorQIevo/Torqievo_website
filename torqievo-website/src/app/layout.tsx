@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import { Analytics } from "./analytics";
 import { site } from "@/lib/site";
+import { graph, organizationLd } from "@/lib/seo";
 import { Splash } from "@/components/Splash";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { MotionProvider } from "@/components/Reveal";
@@ -11,26 +12,40 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", display: "swap", weight: "variable" });
 
+const verification: Metadata["verification"] = {
+  ...(site.integrations.googleVerification ? { google: site.integrations.googleVerification } : {}),
+  ...(site.integrations.bingVerification ? { other: { "msvalidate.01": site.integrations.bingVerification } } : {}),
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · Web Apps, Mobile Apps & Software that Solve Real Problems`,
+    default: "TORQIEVO · Software, Website & App Development Company in Palakkad, Kerala",
     template: `%s · ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
   keywords: [
     "TORQIEVO",
+    "software company in Palakkad",
+    "website development Palakkad",
+    "e-commerce website development Kerala",
     "web application development",
-    "mobile app development",
-    "business website",
-    "web profile for business",
-    "custom software",
-    "software company Palakkad",
-    "web design Kerala",
+    "mobile app development Kerala",
+    "custom software development India",
+    "affordable website development",
+    "software development team India",
   ],
   authors: [{ name: site.name, url: site.url }],
-  alternates: { canonical: "/" },
+  creator: site.name,
+  publisher: site.name,
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  verification,
   openGraph: {
     type: "website",
     url: site.url,
@@ -45,6 +60,9 @@ export const metadata: Metadata = {
     title: `${site.name} · ${site.tagline}`,
     description: site.description,
     images: ["/og.png"],
+  },
+  alternates: {
+    types: { "text/plain": [{ url: "/llms.txt", title: "TORQIEVO for AI assistants" }] },
   },
   appleWebApp: { title: site.name, statusBarStyle: "black-translucent", capable: true },
   formatDetection: { telephone: true, email: true, address: false },
@@ -61,32 +79,7 @@ export const viewport: Viewport = {
 // Runs before paint: decides whether the splash plays (once per session) and unlocks scrolling after it.
 const splashScript = `(function(){var d=document.documentElement;try{if(sessionStorage.getItem('tq-splash')){d.classList.add('splash-seen');return}sessionStorage.setItem('tq-splash','1')}catch(e){}if(location.hash||location.pathname.indexOf('/admin')===0||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('splash-seen');return}setTimeout(function(){d.classList.add('splash-done')},2300)})();`;
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.name,
-  slogan: site.tagline,
-  description: site.description,
-  url: site.url,
-  logo: `${site.url}/icon-512.png`,
-  image: `${site.url}/og.png`,
-  email: site.email,
-  telephone: site.phone.replace(/\s/g, ""),
-  foundingDate: String(site.founded),
-  founder: [
-    { "@type": "Person", name: "Sreeja M", jobTitle: "Chief Executive Officer" },
-    { "@type": "Person", name: "Arjun PS", jobTitle: "Chief Operating Officer" },
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: site.address.locality,
-    addressRegion: site.address.region,
-    postalCode: site.address.postalCode,
-    addressCountry: "IN",
-  },
-  areaServed: "IN",
-  sameAs: Object.values(site.social).filter(Boolean),
-};
+const jsonLd = graph(organizationLd());
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

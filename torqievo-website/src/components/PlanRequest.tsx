@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/track";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { businessTypes, planOptions, timelines } from "@/lib/plans";
@@ -75,6 +76,7 @@ function PlanModal({ plan: initialPlan, onClose }: { plan: string; onClose: () =
       if (res.ok && json.ok) {
         saveContact(data);
         setState({ status: "done" });
+        track("generate_lead", { form: "plan" });
       } else setState({ status: "error", message: json.error ?? "Something went wrong. Please try again." });
     } catch {
       setState({ status: "error", message: "You seem to be offline. Please check your connection and try again." });

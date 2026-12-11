@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/track";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { codeDeliveryMethods, paymentStages } from "@/lib/cancellation";
@@ -41,6 +42,7 @@ export function CancelForm() {
       if (res.ok && json.ok) {
         saveContact(data);
         setState({ status: "done", id: json.id });
+        track("cancellation_request");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else setState({ status: "error", message: json.error ?? "Something went wrong. Please try again." });
     } catch {

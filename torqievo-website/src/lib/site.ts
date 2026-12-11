@@ -11,7 +11,7 @@ export const site = {
   tagline: "Where Ideas Evolve into Solutions.",
   url: env(process.env.NEXT_PUBLIC_SITE_URL, "https://torqievo.online"),
   description:
-    "TORQIEVO builds e-commerce websites, web applications, mobile apps, business web profiles and custom software that solve real problems for real businesses. Based in Palakkad, Kerala.",
+    "Software company in Palakkad, Kerala, founded by senior software engineers. E-commerce websites, web apps, mobile apps and custom software for India and worldwide.",
   founded: 2027,
   email: "torqievo@gmail.com",
   phone: "+91 94478 17945",
@@ -35,6 +35,18 @@ export const site = {
     linkedin: env(process.env.NEXT_PUBLIC_LINKEDIN_URL),
     youtube: env(process.env.NEXT_PUBLIC_YOUTUBE_URL),
     x: env(process.env.NEXT_PUBLIC_X_URL),
+    github: env(process.env.NEXT_PUBLIC_GITHUB_URL),
+    producthunt: env(process.env.NEXT_PUBLIC_PRODUCTHUNT_URL),
+  },
+  /** Search engine and launch-site settings. All optional; see SEO-SETUP-GUIDE.md. */
+  integrations: {
+    googleVerification: env(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION),
+    bingVerification: env(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION),
+    gaId: env(process.env.NEXT_PUBLIC_GA_ID),
+    /** Product Hunt: the numeric post ID shows the live upvote badge in the footer and on /about. */
+    productHuntPostId: env(process.env.NEXT_PUBLIC_PRODUCTHUNT_POST_ID),
+    productHuntUrl: env(process.env.NEXT_PUBLIC_PRODUCTHUNT_URL),
+    indexNowKey: env(process.env.INDEXNOW_KEY),
   },
 };
 
@@ -46,7 +58,7 @@ export const nav = [
   { href: "/#how-it-helps", label: "Why it matters" },
   { href: "/#process", label: "Process" },
   { href: "/#pricing", label: "Packages" },
-  { href: "/#about", label: "About" },
+  { href: "/about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -54,6 +66,7 @@ export type ServiceIcon = "profile" | "webapp" | "mobile" | "software";
 
 export const services: {
   id: string;
+  href: string;
   icon: ServiceIcon;
   title: string;
   short: string;
@@ -62,6 +75,7 @@ export const services: {
 }[] = [
   {
     id: "web-profile",
+    href: "/services/business-website-design",
     icon: "profile",
     title: "Business Web Profiles",
     short: "Your business, online and open 24/7.",
@@ -70,6 +84,7 @@ export const services: {
   },
   {
     id: "web-app",
+    href: "/services/ecommerce-website-development",
     icon: "webapp",
     title: "Web Apps & E-commerce",
     short: "Sell online and run your business from one dashboard.",
@@ -78,6 +93,7 @@ export const services: {
   },
   {
     id: "mobile-app",
+    href: "/services/mobile-app-development",
     icon: "mobile",
     title: "Mobile Apps",
     short: "Your service, in your customers' pockets.",
@@ -86,6 +102,7 @@ export const services: {
   },
   {
     id: "custom-software",
+    href: "/services/custom-software-development",
     icon: "software",
     title: "Custom Software",
     short: "Software shaped around a real-world problem.",
@@ -130,26 +147,78 @@ export const steps = [
   { step: "06", title: "Support", body: "We train your team and keep everything running through our maintenance plans." },
 ];
 
-export const founders = [
+export type Founder = {
+  slug: string;
+  name: string;
+  /** Name written normally, used for Google and AI (for example "Sreeja M"). */
+  displayName: string;
+  role: string;
+  short: string;
+  photo: string;
+  initials: string;
+  bio: string;
+  /** Longer profile shown on /founders/<slug>. */
+  story: string[];
+  leads: string[];
+  quote: string;
+  /** Personal profile links. Set them in .env (see .env.example). Empty links are hidden. */
+  links: { linkedin: string; github: string; instagram: string; x: string; website: string };
+};
+
+export const founders: Founder[] = [
   {
+    slug: "sreeja-m",
     name: "SREEJA M",
+    displayName: "Sreeja M",
     role: "Chief Executive Officer",
     short: "CEO",
-    /** Replace public/team/sreeja-m.jpg with the real photo (square, at least 800×800). Keep the same file name. */
+    /** Portrait photo, 4:5 (960×1200). Replace public/team/sreeja-m.jpg and keep the same file name. */
     photo: "/team/sreeja-m.jpg",
     initials: "SM",
-    bio: "Sreeja leads TORQIEVO's vision and every client relationship. She makes sure each project starts with the right question: what problem are we really solving, and for whom?",
+    bio: "Sreeja is a senior software engineer and the co-founder and CEO of TORQIEVO. She leads the company's vision and every client relationship, making sure each project starts with the right question: what problem are we really solving, and for whom?",
+    story: [
+      "Sreeja M is the co-founder and Chief Executive Officer of TORQIEVO, a software company based in Palakkad, Kerala. Before TORQIEVO, she spent years as a senior software engineer in IT companies, building and scaling software for businesses across many sectors.",
+      "Along the way she also mentored and taught engineers who were just starting out, and learned that the best software comes from truly understanding the people who will use it. She saw how often businesses were handed tools that looked impressive but did not solve their everyday problems.",
+      "At TORQIEVO, Sreeja leads the company's direction, its partnerships and every client relationship. She sits with business owners to understand how they actually work, so that what TORQIEVO builds fits their business rather than the other way around.",
+    ],
+    leads: ["Company vision and strategy", "Client relationships and discovery", "Partnerships and growth", "Team culture and mentoring"],
+    quote: "We started TORQIEVO to build what real businesses need, with the care we always wanted to give.",
+    links: {
+      linkedin: env(process.env.NEXT_PUBLIC_SREEJA_LINKEDIN_URL),
+      github: env(process.env.NEXT_PUBLIC_SREEJA_GITHUB_URL),
+      instagram: env(process.env.NEXT_PUBLIC_SREEJA_INSTAGRAM_URL),
+      x: env(process.env.NEXT_PUBLIC_SREEJA_X_URL),
+      website: env(process.env.NEXT_PUBLIC_SREEJA_WEBSITE_URL),
+    },
   },
   {
+    slug: "arjun-ps",
     name: "ARJUN PS",
+    displayName: "Arjun PS",
     role: "Chief Operating Officer",
     short: "COO",
-    /** Replace public/team/arjun-ps.jpg with the real photo (square, at least 800×800). Keep the same file name. */
+    /** Portrait photo, 4:5 (960×1200). Replace public/team/arjun-ps.jpg and keep the same file name. */
     photo: "/team/arjun-ps.jpg",
     initials: "AP",
-    bio: "Arjun runs how TORQIEVO builds and delivers, from design and engineering to launch and support, so every product ships on time, works fast and keeps working.",
+    bio: "Arjun is a senior software engineer and the co-founder and COO of TORQIEVO. He runs how TORQIEVO builds and delivers, from design and engineering to launch and support, so every product works fast and keeps working.",
+    story: [
+      "Arjun PS is the co-founder and Chief Operating Officer of TORQIEVO, a software company based in Palakkad, Kerala. Before TORQIEVO, he spent years as a senior software engineer in IT companies, building large business software and helping companies scale.",
+      "He also spent much of that time guiding and mentoring newcomers to the industry. He learned how good engineering, clear communication and honest timelines make the difference between software that is used every day and software that is quietly abandoned.",
+      "At TORQIEVO, Arjun runs how the company works: design, engineering, quality, launch and support. His focus is simple. Every website, app and system TORQIEVO ships should be fast, secure, easy to use and still running well years later.",
+    ],
+    leads: ["Engineering and delivery", "Quality, security and performance", "Launch and after-launch support", "Mentoring the team"],
+    quote: "Software should make a business owner's day lighter, not heavier. That's the standard we build to.",
+    links: {
+      linkedin: env(process.env.NEXT_PUBLIC_ARJUN_LINKEDIN_URL),
+      github: env(process.env.NEXT_PUBLIC_ARJUN_GITHUB_URL),
+      instagram: env(process.env.NEXT_PUBLIC_ARJUN_INSTAGRAM_URL),
+      x: env(process.env.NEXT_PUBLIC_ARJUN_X_URL),
+      website: env(process.env.NEXT_PUBLIC_ARJUN_WEBSITE_URL),
+    },
   },
 ];
+
+export const getFounder = (slug: string) => founders.find((f) => f.slug === slug);
 
 export const values = [
   { title: "Problem first", body: "We start with the problem, not the technology. Every feature has to earn its place." },

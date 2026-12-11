@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/track";
 import { useEffect, useRef, useState } from "react";
 import { callbackTimes, serviceOptions, site, whatsappLink } from "@/lib/site";
 import { businessTypes } from "@/lib/plans";
@@ -118,6 +119,7 @@ function useSubmit(type: Mode) {
       if (res.ok && json.ok) {
         saveContact(data);
         setState({ status: "done", id: json.id });
+        track("generate_lead", { form: type });
         form.reset();
       } else setState({ status: "error", message: json.error ?? "Something went wrong. Please try again." });
     } catch {

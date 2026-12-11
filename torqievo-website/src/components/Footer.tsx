@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { nav, services, site, whatsappLink } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
+import { industryPages, locationPages, servicePages } from "@/lib/landing";
+import { ProductHuntBadge } from "./ProductHuntBadge";
 import { IconFacebook, IconInstagram, IconLinkedIn, IconMail, IconPhone, IconPin, IconWhatsApp, IconXSocial, IconYouTube } from "./Icons";
 import { Symbol } from "./Symbol";
 
@@ -33,14 +35,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-          <div className="col-span-2 lg:col-span-1">
+        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1.1fr_1.2fr_1.1fr_1.3fr]">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo-horizontal-dark.svg" alt="TORQIEVO" width={190} height={38} className="h-8 w-auto" loading="lazy" />
             <p className="mt-4 font-display text-sm font-medium text-lavender">{site.tagline}</p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-lavender/60">
-              Web applications, mobile apps, business web profiles and custom software that solve real problems.
+              A software company in Palakkad, Kerala, founded by senior software engineers. Websites, e-commerce, apps and custom software for businesses across India and worldwide.
             </p>
+            <div className="mt-5"><ProductHuntBadge /></div>
             {socials.length > 0 && (
               <ul className="mt-5 flex gap-2">
                 {socials.map((k) => {
@@ -58,24 +61,41 @@ export function Footer() {
           </div>
 
           <FooterCol title="Company">
-            {nav.map((n) => (
-              <FooterLink key={n.href} href={n.href}>
-                {n.label}
-              </FooterLink>
-            ))}
+            <FooterLink href="/about">About us</FooterLink>
+            <FooterLink href="/our-story">Our story</FooterLink>
+            <FooterLink href="/founders">Founders</FooterLink>
+            <FooterLink href="/#pricing">Packages</FooterLink>
+            <FooterLink href="/guides">Guides</FooterLink>
+            <FooterLink href="/facts">At a glance</FooterLink>
             <FooterLink href="/#faq">FAQ</FooterLink>
+            <FooterLink href="/#contact">Contact</FooterLink>
           </FooterCol>
 
           <FooterCol title="Services">
-            {services.map((s) => (
-              <FooterLink key={s.id} href="/#services">
-                {s.title}
+            {servicePages.map((s) => (
+              <FooterLink key={s.slug} href={`/services/${s.slug}`}>
+                {s.name}
               </FooterLink>
             ))}
-            <FooterLink href="/pricing/maintenance">Maintenance plans</FooterLink>
           </FooterCol>
 
-          <FooterCol title="Get in touch" className="col-span-2 lg:col-span-1">
+          <FooterCol title="Industries">
+            {industryPages.map((p) => (
+              <FooterLink key={p.slug} href={`/industries/${p.slug}`}>
+                {p.name}
+              </FooterLink>
+            ))}
+          </FooterCol>
+
+          <FooterCol title="Locations">
+            {locationPages.map((p) => (
+              <FooterLink key={p.slug} href={`/locations/${p.slug}`}>
+                {p.slug === "palakkad" ? "Software company in Palakkad" : p.name}
+              </FooterLink>
+            ))}
+          </FooterCol>
+
+          <FooterCol title="Get in touch" className="col-span-2 md:col-span-1">
             <li>
               <a href={site.phoneHref} className="flex items-center gap-2.5 py-1.5 text-sm text-lavender/70 hover:text-white">
                 <IconPhone className="size-4 text-bright" /> {site.phone}

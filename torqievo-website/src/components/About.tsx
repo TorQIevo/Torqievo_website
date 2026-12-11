@@ -1,4 +1,5 @@
-import Image from "next/image";
+import Link from "next/link";
+import { FounderCard } from "./seo/FounderCard";
 import { founders, site, values } from "@/lib/site";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -23,8 +24,12 @@ export function About() {
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <Reveal className="space-y-5 text-[1.05rem] leading-relaxed text-deep/80">
             <p className="font-display text-xl font-medium leading-snug text-midnight sm:text-2xl">
-              TORQIEVO started with a simple observation: great local businesses were losing customers, not because
-              their service was weak, but because they weren&apos;t easy to find, book or reach online.
+              TORQIEVO was founded by two senior software engineers who spent years building and scaling software for
+              businesses in IT companies, then left their jobs to build what real businesses actually need.
+            </p>
+            <p>
+              We kept seeing the same thing: great local businesses losing customers, not because their service was
+              weak, but because they weren&apos;t easy to find, book or reach online.
             </p>
             <p>
               We saw shops taking orders over endless phone calls, clinics managing appointments in notebooks, and
@@ -79,36 +84,17 @@ export function About() {
             <p className="eyebrow !text-royal">Leadership</p>
             <h3 className="mt-3 font-display text-3xl font-semibold tracking-tight text-midnight sm:text-4xl">Meet the founders</h3>
           </Reveal>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
             {founders.map((f, i) => (
-              <Reveal key={f.name} delay={i * 0.08}>
-                <article className="group flex h-full flex-col gap-5 rounded-[2rem] bg-midnight p-5 text-mist sm:flex-row sm:items-center sm:p-6">
-                  <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-3xl bg-gradient-to-br from-royal via-deep to-midnight sm:w-44">
-                    {f.photo ? (
-                      <Image
-                        src={f.photo}
-                        alt={`${f.name}, ${f.role} of TORQIEVO`}
-                        fill
-                        sizes="(max-width: 640px) 112px, 176px"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 grid place-items-center">
-                        <Symbol variant="mono" className="absolute size-[70%] text-white/[0.06]" title="" />
-                        <span className="font-display text-3xl font-semibold tracking-wider text-lavender sm:text-5xl">{f.initials}</span>
-                      </div>
-                    )}
-                  </div>
-                  <div>
-                    <p className="eyebrow">{f.short} · Co-founder</p>
-                    <h4 className="mt-2 font-display text-2xl font-semibold tracking-wide text-white">{f.name}</h4>
-                    <p className="text-sm text-lavender/70">{f.role}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-lavender/75">{f.bio}</p>
-                  </div>
-                </article>
+              <Reveal key={f.slug} delay={i * 0.08}>
+                <FounderCard f={f} />
               </Reveal>
             ))}
           </div>
+          <Reveal className="mt-8 flex flex-col gap-3 xs:flex-row">
+            <Link href="/about" className="btn btn-primary">Why we built TORQIEVO</Link>
+            <Link href="/our-story" className="btn border border-royal/25 text-royal hover:bg-white">Our journey</Link>
+          </Reveal>
         </div>
 
         {/* Logo meaning */}

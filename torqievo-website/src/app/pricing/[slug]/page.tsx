@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/pricing/[slug]">)
   if (!plan) return {};
   return {
     title: `${plan.name}: what's included`,
-    description: `${plan.summary} Free, itemised quotation with no hidden charges.`,
+    description: `${plan.name} package by TORQIEVO, Palakkad: ${plan.tagline} See what's included and get a free, itemised written quotation.`,
+    openGraph: { title: `${plan.name} · TORQIEVO`, images: [{ url: `/og?title=${encodeURIComponent(plan.name)}&label=Package`, width: 1200, height: 630 }] },
     alternates: { canonical: `/pricing/${plan.slug}` },
   };
 }

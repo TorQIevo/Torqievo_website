@@ -8,7 +8,8 @@
     "start": "node scripts/next.mjs start",
     "lint": "eslint",
     "postinstall": "node scripts/next.mjs --prepare-only",
-    "sheets:check": "node scripts/sheets-check.mjs"
+    "sheets:check": "node scripts/sheets-check.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "lenis": "^1.3.30",

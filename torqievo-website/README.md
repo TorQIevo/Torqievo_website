@@ -65,6 +65,10 @@ Until the Google keys are added, the forms politely ask visitors to use WhatsApp
 
 See **[SETUP-GOOGLE-SHEETS.md](./SETUP-GOOGLE-SHEETS.md)**. It takes about 10 minutes. Then run `npm run sheets:check`: it checks your keys and creates and styles the **Plan Requests**, **Enquiries**, **Callbacks** and **Cancellations** tabs. With `LOAD_SPREADSHEET_TABLES=true`, the same setup also runs whenever the server starts.
 
+## SEO & AI visibility
+
+The site ships with a sitemap, robots.txt, canonical tags, structured data, `llms.txt`, founder pages and 30+ service, industry, location and guide pages. See **[SEO-SETUP-GUIDE.md](./SEO-SETUP-GUIDE.md)** for the steps only you can do: Google Search Console, Bing Webmaster Tools, IndexNow (`npm run indexnow`), Google Analytics, Google Business Profile and Product Hunt.
+
 ## Viewing enquiries
 
 Open **https://torqievo.online/admin**, enter your `ADMIN_PASSWORD`, and you'll see every plan request, enquiry and callback request, newest first. You can search, filter, tap to call or WhatsApp, and set a status (New, Contacted, In discussion, Won, Closed), which is saved back to the sheet. The page is hidden from search engines. You can also open the Google Sheet directly at any time.
@@ -72,8 +76,9 @@ Open **https://torqievo.online/admin**, enter your `ADMIN_PASSWORD`, and you'll 
 ## Common edits
 
 - **Package details:** everything is in `src/lib/plans.ts` (what's included, maintenance tiers, quotation steps). Company policy: never add prices, tax or charge percentages, or fixed timelines to the website. See `UPDATES-PRE-LAUNCH.md`.
-- **Founder photos:** replace the placeholder files `public/team/sreeja-m.jpg` and `public/team/arjun-ps.jpg` with real square photos (at least 800×800), keeping the same file names. Nothing else to change.
-- **Founder bios, story, FAQ, values:** `src/lib/site.ts` and `src/components/About.tsx`.
+- **Founder photos:** `public/team/sreeja-m.jpg` and `public/team/arjun-ps.jpg` (portrait 4:5, 960×1200). Replace them keeping the same file names.
+- **Founder profiles and bios:** `src/lib/site.ts`. **Company story and timeline:** `src/lib/story.ts`. **FAQ and values:** `src/lib/site.ts`.
+- **Service, industry and location pages:** `src/lib/landing.ts`. **Guides:** `src/lib/guides.ts`. **SEO settings:** `src/lib/seo.ts` (update `SITE_UPDATED` when you change content).
 - **Policies:** the pages in `src/app/terms`, `src/app/privacy` and `src/app/refund-policy` are based on the brand-kit templates. Have them reviewed by a lawyer before relying on them.
 
 ## Performance and accessibility notes
